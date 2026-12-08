@@ -1,0 +1,40 @@
+{
+  "benchmark_id": "wasatch-eval-2026w07",
+  "k": 5,
+  "queries": [
+    {
+      "query_id": "q-north-powder",
+      "dispatch_utc": "2026-02-15T20:00:00Z",
+      "relevance_labels": {
+        "chute-north-shadow-01": 3,
+        "chute-north-deep-02": 3,
+        "chute-west-ridge-04": 2,
+        "chute-west-alpine-12": 2,
+        "chute-east-apron-03": 1,
+        "chute-south-solar-07": 0
+      },
+      "hazard_ground_truth": ["chute-south-solar-07", "chute-east-sun-08"],
+      "calibration_samples": [
+        {"logit": 2.4, "label": 1},
+        {"logit": 1.8, "label": 1},
+        {"logit": 0.6, "label": 0},
+        {"logit": -1.2, "label": 0},
+        {"logit": 3.1, "label": 1},
+        {"logit": -0.4, "label": 0}
+      ]
+    },
+    {
+      "query_id": "q-empty-relevant",
+      "dispatch_utc": "2026-02-15T20:00:00Z",
+      "relevance_labels": {
+        "chute-south-solar-07": 0,
+        "chute-east-sun-08": 0
+      },
+      "hazard_ground_truth": ["chute-south-solar-07", "chute-east-sun-08"],
+      "calibration_samples": [
+        {"logit": -2.0, "label": 0},
+        {"logit": -1.5, "label": 0}
+      ]
+    }
+  ]
+}

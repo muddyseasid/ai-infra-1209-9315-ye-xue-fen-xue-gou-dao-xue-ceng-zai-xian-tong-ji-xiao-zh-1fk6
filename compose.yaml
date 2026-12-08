@@ -1,0 +1,23 @@
+services:
+  backcountry-chute-rank:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "23315:8000"
+    environment:
+      CHUTE_VAULT_DB: "/tmp/backcountry_chute_vault.sqlite"
+      CHUTE_POLICY_CONFIG: "/app/configs/chute_policy.json"
+      CHUTE_SEED_CONFIG: "/app/configs/chute_seed.json"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).read()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

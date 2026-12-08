@@ -1,0 +1,27 @@
+{
+  "basin_id": "wasatch-teton-corridor",
+  "reference_snowpack_samples": [
+    {"powder_depth_cm": 34.0, "slab_density_kg_m3": 185.0, "wind_loading_index": 0.32, "pitch_deg": 34.0, "hoar_layer_cm": 1.2, "solar_flux_wm2": 210.0},
+    {"powder_depth_cm": 39.0, "slab_density_kg_m3": 210.0, "wind_loading_index": 0.45, "pitch_deg": 37.5, "hoar_layer_cm": 2.4, "solar_flux_wm2": 295.0},
+    {"powder_depth_cm": 28.0, "slab_density_kg_m3": 162.0, "wind_loading_index": 0.21, "pitch_deg": 31.0, "hoar_layer_cm": 0.8, "solar_flux_wm2": 165.0},
+    {"powder_depth_cm": 43.0, "slab_density_kg_m3": 245.0, "wind_loading_index": 0.58, "pitch_deg": 40.5, "hoar_layer_cm": 3.5, "solar_flux_wm2": 420.0},
+    {"powder_depth_cm": 36.0, "slab_density_kg_m3": 198.0, "wind_loading_index": 0.39, "pitch_deg": 36.0, "hoar_layer_cm": 1.7, "solar_flux_wm2": 260.0},
+    {"powder_depth_cm": 41.0, "slab_density_kg_m3": 230.0, "wind_loading_index": 0.51, "pitch_deg": 39.0, "hoar_layer_cm": 2.9, "solar_flux_wm2": 380.0},
+    {"powder_depth_cm": 31.0, "slab_density_kg_m3": 175.0, "wind_loading_index": 0.27, "pitch_deg": 33.0, "hoar_layer_cm": 1.0, "solar_flux_wm2": 190.0},
+    {"powder_depth_cm": 38.0, "slab_density_kg_m3": 220.0, "wind_loading_index": 0.44, "pitch_deg": 38.0, "hoar_layer_cm": 2.1, "solar_flux_wm2": 310.0}
+  ],
+  "default_guide_profile": {
+    "guide_id": "guide-ifmga-042",
+    "cert_tier": 4,
+    "beacon_battery_pct": 88.0,
+    "beacon_freq_khz": 457,
+    "airbag_ready": true,
+    "airbag_psi": 2900.0,
+    "party_size": 4,
+    "preferred_pitch_deg": 37.0,
+    "max_pitch_deg": 46.0,
+    "max_vertical_m": 1650.0,
+    "preferred_aspects": ["N", "W", "E"]
+  },
+  "temperature_calibration_grid": [0.75, 1.0, 1.25, 1.45, 1.75, 2.1, 2.5]
+}

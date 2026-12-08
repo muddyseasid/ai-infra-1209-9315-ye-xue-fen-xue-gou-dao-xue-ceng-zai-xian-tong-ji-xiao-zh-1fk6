@@ -1,0 +1,66 @@
+"""Contracts for offline couloir ranking quality, diversity, and safety evaluation."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+
+@dataclass(frozen=True)
+class QueryEvalMetric:
+    """Evaluation breakdown for a single benchmark dispatch query."""
+
+    query_id: str
+    k: int
+    ndcg_at_k: float
+    ild_at_k: float
+    safety_window_precision: float
+    raw_ece: float
+    calibrated_ece: float
+    empty_relevant_flag: bool
+    status_code: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "query_id": self.query_id,
+            "k": self.k,
+            "ndcg_at_k": self.ndcg_at_k,
+            "ild_at_k": self.ild_at_k,
+            "safety_window_precision": self.safety_window_precision,
+            "raw_ece": self.raw_ece,
+            "calibrated_ece": self.calibrated_ece,
+            "empty_relevant_flag": self.empty_relevant_flag,
+            "status_code": self.status_code,
+        }
+
+
+@dataclass(frozen=True)
+class BenchEvaluationReport:
+    """Aggregate benchmark summary across all queries including empty-relevant buckets."""
+
+    benchmark_id: str
+    config_hash: str
+    query_count: int
+    empty_relevant_queries: int
+    mean_ndcg_non_empty: float
+    mean_ild_at_k: float
+    mean_safety_window_precision: float
+    mean_raw_ece: float
+    mean_calibrated_ece: float
+    batch_invariance_max_diff: float
+    query_metrics: tuple[QueryEvalMetric, ...] = field(default_factory=tuple)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "benchmark_id": self.benchmark_id,
+            "config_hash": self.config_hash,
+            "query_count": self.query_count,
+            "empty_relevant_queries": self.empty_relevant_queries,
+            "mean_ndcg_non_empty": self.mean_ndcg_non_empty,
+            "mean_ild_at_k": self.mean_ild_at_k,
+            "mean_safety_window_precision": self.mean_safety_window_precision,
+            "mean_raw_ece": self.mean_raw_ece,
+            "mean_calibrated_ece": self.mean_calibrated_ece,
+            "batch_invariance_max_diff": self.batch_invariance_max_diff,
+            "query_metrics": [m.to_dict() for m in self.query_metrics],
+        }

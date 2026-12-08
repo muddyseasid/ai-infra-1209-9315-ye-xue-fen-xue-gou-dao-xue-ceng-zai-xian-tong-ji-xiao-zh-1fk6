@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backcountry-chute-rank"
+version = "0.1.0"
+description = "Alpine backcountry powder couloir fine ranking, snowpack aspect scatter, and wet-slide avalanche window reranking engine"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+chute-rank = "backcountry_chute_rank.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,52 @@
+{
+  "policy_id": "alpine-winter-2026",
+  "version": 1,
+  "effective_from_utc": "2026-01-01T00:00:00Z",
+  "slate_size": 8,
+  "sliding_window_size": 3,
+  "max_aspect_per_window": 1,
+  "max_trap_per_window": 2,
+  "aspect_quotas": {
+    "N": "0.35",
+    "E": "0.25",
+    "S": "0.15",
+    "W": "0.25"
+  },
+  "temperature": 1.45,
+  "energy_ood_threshold": -1.25,
+  "zscore_norm_ood_limit": 6.5,
+  "freshness_half_life_hours": 18.0,
+  "freshness_weight": 0.22,
+  "min_beacon_battery_pct": 60.0,
+  "scoring_weights": {
+    "powder_depth_z": 0.42,
+    "slab_density_z": -0.28,
+    "wind_loading_z": -0.34,
+    "pitch_match": 0.31,
+    "hoar_layer_z": -0.39,
+    "solar_flux_z": -0.24,
+    "trap_penalty": -0.45
+  },
+  "avalanche_windows": [
+    {
+      "window_id": "solar-wet-south-pm",
+      "aspect_quadrants": ["S", "E"],
+      "min_elevation_m": 1800,
+      "max_elevation_m": 3200,
+      "start_utc": "2026-02-15T19:00:00Z",
+      "end_utc": "2026-02-15T23:00:00Z",
+      "hazard_level": "HIGH",
+      "reason_code": "WET_SLIDE_SOLAR_WARMING"
+    },
+    {
+      "window_id": "solar-wet-west-late",
+      "aspect_quadrants": ["W"],
+      "min_elevation_m": 1900,
+      "max_elevation_m": 3400,
+      "start_utc": "2026-02-15T21:00:00Z",
+      "end_utc": "2026-02-16T01:00:00Z",
+      "hazard_level": "CONSIDERABLE",
+      "reason_code": "SOLAR_CORNICE_LOAD"
+    }
+  ]
+}
