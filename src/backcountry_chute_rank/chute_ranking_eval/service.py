@@ -119,6 +119,8 @@ class ChuteRankingEvalService:
         calibration_samples: Sequence[Mapping[str, float | int]] = (),
         temperature: float = 1.45,
         k: int = 5,
+        hold_decision: Any = None,
+        calibration_info: Mapping[str, Any] | None = None,
     ) -> QueryEvalMetric:
         """Evaluate a single reranked couloir slate against offline relevance and safety ground truth."""
         ranked_ids = [item.chute_id for item in rerank_result.final_slate]
@@ -140,6 +142,16 @@ class ChuteRankingEvalService:
             raw_ece = 0.0
             cal_ece = 0.0
 
+        hold_status = "RECOMMEND"
+        hold_held = False
+        hold_codes: tuple[str, ...] = ()
+        hold_reasons: tuple[str, ...] = ()
+        if hold_decision is not None:
+            hold_status = str(getattr(hold_decision, "status", "RECOMMEND"))
+            hold_held = bool(getattr(hold_decision, "held", False))
+            hold_codes = tuple(getattr(hold_decision, "reason_codes", ()) or ())
+            hold_reasons = tuple(getattr(hold_decision, "reasons", ()) or ())
+
         return QueryEvalMetric(
             query_id=query_id,
             k=k,
@@ -150,6 +162,11 @@ class ChuteRankingEvalService:
             calibrated_ece=cal_ece,
             empty_relevant_flag=empty_rel,
             status_code=status,
+            hold_status=hold_status,
+            hold_held=hold_held,
+            hold_reason_codes=hold_codes,
+            hold_reasons=hold_reasons,
+            snow_calibration=dict(calibration_info) if calibration_info else None,
         )
 
     def evaluate_benchmark(
@@ -162,6 +179,9 @@ class ChuteRankingEvalService:
         k: int = 5,
         single_scores: Sequence[RankedChuteScore] = (),
         batch_scores: Sequence[RankedChuteScore] = (),
+        hold_decisions: Sequence[Any] = (),
+        replay_summary: Mapping[str, Any] | None = None,
+        calibration_summary: Mapping[str, Any] | None = None,
     ) -> BenchEvaluationReport:
         """Aggregate query evaluations and optional single-vs-batch invariance check."""
         metrics: list[QueryEvalMetric] = []
@@ -173,8 +193,10 @@ class ChuteRankingEvalService:
                     relevance_labels=run.get("relevance_labels", {}),
                     hazard_ground_truth=run.get("hazard_ground_truth", ()),
                     calibration_samples=run.get("calibration_samples", ()),
-                    temperature=temperature,
+                    temperature=float(run.get("temperature", temperature)),
                     k=int(run.get("k", k)),
+                    hold_decision=run.get("hold_decision"),
+                    calibration_info=run.get("calibration_info"),
                 )
             )
 
@@ -211,6 +233,7 @@ class ChuteRankingEvalService:
                         abs(s.calibrated_prob - other.calibrated_prob),
                     )
 
+        hold_count = sum(1 for decision in hold_decisions if getattr(decision, "held", False))
         return BenchEvaluationReport(
             benchmark_id=benchmark_id,
             config_hash=config_hash,
@@ -223,4 +246,29 @@ class ChuteRankingEvalService:
             mean_calibrated_ece=mean_cal_ece,
             batch_invariance_max_diff=round(max_diff, 12),
             query_metrics=tuple(metrics),
+            hold_decisions=tuple(hold_decisions),
+            replay_summary=dict(replay_summary) if replay_summary else None,
+            calibration_summary=dict(calibration_summary) if calibration_summary else None,
+            hold_count=hold_count,
         )
+
+
+# Compatibility re-exports: the streaming replay / hold machinery is implemented
+# in ``backcountry_chute_rank.snowpack_replay`` and also reachable here for
+# harnesses that import the offline evaluation service module directly.
+from ..snowpack_replay import (  # noqa: E402
+    HoldDecision,
+    PeakReplayBenchmark,
+    RecommendationHoldPolicy,
+    ReplayConfig,
+    ReplayReport,
+    SnowConditionReplayer,
+    frames_from_payload,
+    run_peak_replay,
+    run_replay_payload,
+)
+
+SnowReplayService = SnowConditionReplayer
+ReplayBenchmark = PeakReplayBenchmark
+HoldPolicy = RecommendationHoldPolicy
+

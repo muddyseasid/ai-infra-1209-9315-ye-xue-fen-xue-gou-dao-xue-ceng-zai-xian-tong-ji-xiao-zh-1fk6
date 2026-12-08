@@ -63,6 +63,7 @@ class AvalancheWinRerankService:
         freshness_half_life_hours: float = 18.0,
         freshness_weight: float = 0.22,
         avalanche_windows: Sequence[AvalancheHazardWindow] = (),
+        enable_cache: bool = True,
     ) -> None:
         if freshness_half_life_hours <= 0.0:
             raise ValueError("freshness_half_life_hours must be positive")
@@ -70,6 +71,7 @@ class AvalancheWinRerankService:
         self.freshness_half_life_hours = float(freshness_half_life_hours)
         self.freshness_weight = float(freshness_weight)
         self.avalanche_windows: tuple[AvalancheHazardWindow, ...] = tuple(avalanche_windows)
+        self._cache_enabled = bool(enable_cache)
         self._window_eval_cache: dict[
             tuple[str, str, str, float], tuple[AvalancheHazardWindow | None, float, float]
         ] = {}
@@ -131,7 +133,9 @@ class AvalancheWinRerankService:
         for slot in scattered_slots:
             elevation_m = float(elevation_by_chute.get(slot.chute_id, 2600.0))
             cache_key = (self.config_hash, slot.chute_id, dispatch_iso, round(elevation_m, 2))
-            cached = self._window_eval_cache.get(cache_key)
+            cached = (
+                self._window_eval_cache.get(cache_key) if self._cache_enabled else None
+            )
             if cached is not None:
                 self._hits += 1
                 matched_window, age_hours, freshness_score = cached
@@ -146,11 +150,12 @@ class AvalancheWinRerankService:
                 age_hours = max(0.0, (dispatch_dt - storm_dt).total_seconds() / 3600.0)
                 decay_rate = math.log(2.0) / self.freshness_half_life_hours
                 freshness_score = math.exp(-age_hours * decay_rate)
-                self._window_eval_cache[cache_key] = (
-                    matched_window,
-                    age_hours,
-                    freshness_score,
-                )
+                if self._cache_enabled:
+                    self._window_eval_cache[cache_key] = (
+                        matched_window,
+                        age_hours,
+                        freshness_score,
+                    )
 
             if matched_window is not None:
                 excluded.append(

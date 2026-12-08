@@ -6,15 +6,44 @@ import hashlib
 import json
 import math
 from decimal import Decimal, getcontext
-from typing import Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
-from ..snowpack_welford_norm.contracts import NormalizedSnowpackVector
+from ..snowpack_welford_norm.contracts import (
+    SNOWPACK_FEATURE_NAMES,
+    NormalizedSnowpackVector,
+)
 from .contracts import (
     DEFAULT_SCORING_WEIGHTS,
     FineRankBatchResult,
     RankerCacheStats,
     RankedChuteScore,
 )
+
+# Hard bound applied to standardized feature values before weighted arithmetic.
+# A single astronomic but finite telemetry reading (e.g. 1e308 cm) scales to an
+# inf z-score; without a guard the weighted logit / Helmholtz formulas produce
+# NaN and the whole batch fails.  The bound is far beyond any in-distribution
+# value (the OOD norm gate lives at 6.5) while keeping every exponential finite.
+Z_SCORE_HARD_CLIP: float = 1000.0
+
+
+def sanitize_zscore(value: float, clip: float = Z_SCORE_HARD_CLIP) -> tuple[float, bool]:
+    """Map a telemetry-derived z-score to a finite bounded float.
+
+    Returns ``(safe_value, guarded)``.  Non-finite values collapse to the clip
+    on their sign so the offending chute stays clearly OOD instead of poisoning
+    shared batch arithmetic.
+    """
+    x = float(value)
+    if math.isnan(x):
+        return 0.0, True
+    if math.isinf(x):
+        return clip if x > 0.0 else -clip, True
+    if x > clip:
+        return clip, True
+    if x < -clip:
+        return -clip, True
+    return x, False
 
 
 def stable_logsumexp(
@@ -186,6 +215,7 @@ class ChuteMatchRankerService:
         energy_ood_threshold: float = -1.25,
         zscore_norm_ood_limit: float = 6.5,
         weights: Mapping[str, float] | None = None,
+        enable_cache: bool = True,
     ) -> None:
         if temperature <= 0.0:
             raise ValueError("temperature must be strictly positive")
@@ -194,7 +224,8 @@ class ChuteMatchRankerService:
         self.energy_ood_threshold = float(energy_ood_threshold)
         self.zscore_norm_ood_limit = float(zscore_norm_ood_limit)
         self.weights = dict(weights or DEFAULT_SCORING_WEIGHTS)
-        self._cache: dict[tuple[str, str, str], RankedChuteScore] = {}
+        self._cache_enabled = bool(enable_cache)
+        self._cache: dict[tuple[str, str, str, Any], RankedChuteScore] = {}
         self._hits = 0
         self._misses = 0
         self._invalidations = 0
@@ -246,8 +277,19 @@ class ChuteMatchRankerService:
             json.dumps(payload, sort_keys=True).encode("utf-8")
         ).hexdigest()[:16]
 
-    def score_single(self, vec: NormalizedSnowpackVector) -> RankedChuteScore:
-        """Score a single normalized couloir strictly independently of any batch peers."""
+    def score_single(
+        self,
+        vec: NormalizedSnowpackVector,
+        active_features: Sequence[str] | frozenset[str] | set[str] | None = None,
+    ) -> RankedChuteScore:
+        """Score a single normalized couloir strictly independently of batch peers.
+
+        ``active_features`` optionally restricts the snow channels that may
+        contribute (e.g. a frozen-probe channel is masked out).  The remaining
+        snow weights are renormalized by their absolute mass so a lost channel
+        does not silently rescale the whole logit; with ``None`` the formula is
+        bit-identical to the original full-channel scoring path.
+        """
         if not vec.valid:
             return RankedChuteScore(
                 chute_id=vec.chute_id,
@@ -266,28 +308,87 @@ class ChuteMatchRankerService:
             )
 
         digest = self._vector_digest(vec)
-        cache_key = (self.config_hash, vec.chute_id, digest)
-        cached = self._cache.get(cache_key)
-        if cached is not None:
-            self._hits += 1
-            return cached
+        mask_key = (
+            None
+            if active_features is None
+            else tuple(sorted(str(name) for name in active_features))
+        )
+        cache_key = (self.config_hash, vec.chute_id, digest, mask_key)
+        if self._cache_enabled:
+            cached = self._cache.get(cache_key)
+            if cached is not None:
+                self._hits += 1
+                return cached
 
         self._misses += 1
-        z = vec.zscores
+        z_raw = vec.zscores
         w = self.weights
+
+        # Sanitize every channel so one astronomic reading can never produce
+        # inf/NaN arithmetic that escapes this chute's scoring call.
+        z_safe: dict[str, float] = {}
+        guarded = False
+        for name in SNOWPACK_FEATURE_NAMES:
+            safe_z, was_guarded = sanitize_zscore(z_raw.get(name, 0.0))
+            z_safe[name] = safe_z
+            guarded = guarded or was_guarded
+
+        snow_terms: tuple[tuple[str, float], ...] = (
+            ("powder_depth_cm", w.get("powder_depth_z", 0.42)),
+            ("slab_density_kg_m3", w.get("slab_density_z", -0.28)),
+            ("wind_loading_index", w.get("wind_loading_z", -0.34)),
+            ("hoar_layer_cm", w.get("hoar_layer_z", -0.39)),
+            ("solar_flux_wm2", w.get("solar_flux_z", -0.24)),
+        )
+
+        if active_features is None:
+            snow_logit = sum(weight * z_safe[name] for name, weight in snow_terms)
+        else:
+            active_set = frozenset(str(name) for name in active_features)
+            active_terms = [(name, weight) for name, weight in snow_terms if name in active_set]
+            weight_mass_active = sum(abs(weight) for _, weight in active_terms)
+            weight_mass_all = sum(abs(weight) for _, weight in snow_terms)
+            # Renormalize only the snow-feature coefficient mass; terrain /
+            # affinity terms are unaffected by probe-channel health.
+            scale = (
+                weight_mass_active / weight_mass_all
+                if weight_mass_all > 0.0
+                else 1.0
+            )
+            snow_logit = sum(
+                weight * z_safe[name] for name, weight in active_terms
+            ) * scale
+
         raw_logit = (
-            w.get("powder_depth_z", 0.42) * z.get("powder_depth_cm", 0.0)
-            + w.get("slab_density_z", -0.28) * z.get("slab_density_kg_m3", 0.0)
-            + w.get("wind_loading_z", -0.34) * z.get("wind_loading_index", 0.0)
-            + w.get("hoar_layer_z", -0.39) * z.get("hoar_layer_cm", 0.0)
-            + w.get("solar_flux_z", -0.24) * z.get("solar_flux_wm2", 0.0)
+            snow_logit
             + w.get("pitch_match", 0.31) * (vec.pitch_match_score - 0.5) * 2.0
             + w.get("trap_penalty", -0.45) * vec.trap_penalty
             + 0.35 * vec.aspect_affinity
         )
+        if not math.isfinite(raw_logit):
+            # Defensive last resort: bounded finite logit, flag the chute OOD.
+            raw_logit = max(-Z_SCORE_HARD_CLIP, min(Z_SCORE_HARD_CLIP, raw_logit or 0.0))
+            guarded = True
+
+        # The OOD norm gate normally uses the Welford L2 of the raw vector;
+        # when that is non-finite (overflow) or channels are masked, derive a
+        # finite effective norm from the channels that actually contribute.
+        if active_features is None and math.isfinite(vec.l2_norm):
+            l2_for_gate = float(vec.l2_norm)
+        else:
+            norm_names = (
+                SNOWPACK_FEATURE_NAMES
+                if active_features is None
+                else tuple(
+                    name
+                    for name in SNOWPACK_FEATURE_NAMES
+                    if name in frozenset(str(n) for n in active_features)
+                )
+            )
+            l2_for_gate = math.sqrt(sum(z_safe[name] * z_safe[name] for name in norm_names))
 
         # Class logits for 3 latent operational states; anomalous L2 norm collapses energy
-        norm_penalty = max(0.0, vec.l2_norm - 2.2) * 1.15
+        norm_penalty = max(0.0, l2_for_gate - 2.2) * 1.15
         logit_prime = 1.15 + raw_logit - norm_penalty
         logit_tech = 0.55 + 0.65 * raw_logit - 0.85 * norm_penalty
         logit_marginal = -0.35 - 0.50 * raw_logit - 0.75 * norm_penalty
@@ -295,10 +396,12 @@ class ChuteMatchRankerService:
 
         free_energy = helmholtz_free_energy(class_logits, temperature=self.temperature)
         ood_reason: str | None = None
-        if vec.l2_norm > self.zscore_norm_ood_limit:
+        if l2_for_gate > self.zscore_norm_ood_limit:
             ood_reason = "OOD_TELEMETRY_NORM_EXCEEDED"
         elif free_energy > self.energy_ood_threshold:
             ood_reason = "OOD_FREE_ENERGY_EXCEEDED"
+        elif guarded:
+            ood_reason = "OOD_TELEMETRY_NUMERIC_GUARD"
 
         calibrated_prob = stable_sigmoid(raw_logit / self.temperature)
         rank_score = (
@@ -322,23 +425,55 @@ class ChuteMatchRankerService:
             storm_deposited_utc=vec.storm_deposited_utc,
             valid=True,
         )
-        self._cache[cache_key] = scored
+        if self._cache_enabled:
+            self._cache[cache_key] = scored
         return scored
+
+    def _isolated_fallback_score(
+        self, vec: NormalizedSnowpackVector, exc: BaseException
+    ) -> RankedChuteScore:
+        """Return a safe OOD score when one chute's scoring unexpectedly fails."""
+        return RankedChuteScore(
+            chute_id=vec.chute_id,
+            aspect_quadrant=vec.aspect_quadrant,
+            terrain_trap=vec.terrain_trap,
+            raw_logit=0.0,
+            class_logits=(0.0, 0.0, 0.0),
+            calibrated_prob=0.0,
+            listwise_attention_weight=0.0,
+            free_energy=0.0,
+            ood_rejected=True,
+            ood_reason=f"ERR_SCORING_ISOLATED:{type(exc).__name__}",
+            rank_score=-100.0,
+            storm_deposited_utc=vec.storm_deposited_utc,
+            valid=True,
+        )
 
     def score_batch(
         self,
         vectors: Sequence[NormalizedSnowpackVector],
         valid_mask: Sequence[bool] | None = None,
+        channel_active: Sequence[Sequence[str] | frozenset[str] | set[str] | None] | None = None,
     ) -> FineRankBatchResult:
-        """Score a batch with padding-mask isolation and batch-invariant single-sample scoring."""
+        """Score a batch with padding-mask isolation and batch-invariant single-sample scoring.
+
+        ``channel_active`` mirrors ``vectors``; each entry is the set of snow
+        feature names that are trustworthy for that chute (frozen/corrupt
+        channels are omitted).  Any single chute whose scoring raises is
+        isolated as an OOD fallback so an extreme reading can never prevent the
+        remaining chutes from receiving scores.
+        """
         if valid_mask is not None and len(valid_mask) != len(vectors):
             raise ValueError("ERR_MASK_LENGTH_MISMATCH")
+        if channel_active is not None and len(channel_active) != len(vectors):
+            raise ValueError("ERR_CHANNEL_MASK_LENGTH_MISMATCH")
 
         per_item: list[RankedChuteScore] = []
         valid_flags: list[bool] = []
         for idx, vec in enumerate(vectors):
             flag = vec.valid and (True if valid_mask is None else bool(valid_mask[idx]))
             valid_flags.append(flag)
+            active = None if channel_active is None else channel_active[idx]
             if not flag:
                 per_item.append(
                     self.score_single(
@@ -357,7 +492,10 @@ class ChuteMatchRankerService:
                     )
                 )
             else:
-                per_item.append(self.score_single(vec))
+                try:
+                    per_item.append(self.score_single(vec, active_features=active))
+                except Exception as exc:  # noqa: BLE001 - batch isolation requirement
+                    per_item.append(self._isolated_fallback_score(vec, exc))
 
         eligible_mask = [
             flag and (not item.ood_rejected) for flag, item in zip(valid_flags, per_item)

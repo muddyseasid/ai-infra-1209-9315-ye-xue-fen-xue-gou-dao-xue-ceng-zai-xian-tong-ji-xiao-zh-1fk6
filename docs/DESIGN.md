@@ -17,7 +17,8 @@
 | `avalanche_win_rerank` | UTC 半开区间 `[start, end)` 湿雪雪崩窗剔除与新雪沉积半衰期重排 | `AvalancheWinRerankService.rerank` | `src/backcountry_chute_rank/avalanche_win_rerank/service.py` | `tests/test_avalanche_win_rerank.py` |
 | `chute_policy_vault` | SQLite WAL 事务乐观锁策略发布/回滚与 `config_hash` 下游失效广播 | `POST /api/policy/publish` / `POST /api/policy/rollback` | `src/backcountry_chute_rank/chute_policy_vault/service.py` | `tests/test_chute_policy_vault.py` |
 | `couloir_rank_journal` | SHA-256 哈希链排单账本、篡改检出与临时文件 `fsync` 原子导出 | `GET /api/journal` / `export_journal_atomic` | `src/backcountry_chute_rank/couloir_rank_journal/service.py` | `tests/test_couloir_rank_journal.py` |
-| `chute_ranking_eval` | 离线 NDCG@k（含空相关集保护）、ILD@k、安全窗精确率与校准误差对比 | `CLI eval` / `POST /api/eval` | `src/backcountry_chute_rank/chute_ranking_eval/service.py` | `tests/test_chute_ranking_eval.py` |
+| `chute_ranking_eval` | 离线 NDCG@k（含空相关集保护）、ILD@k、安全窗精确率与校准误差对比、每查询暂缓推荐理由与回放性能汇总 | `CLI eval` / `POST /api/eval` | `src/backcountry_chute_rank/chute_ranking_eval/service.py` | `tests/test_chute_ranking_eval.py` |
+| `snowpack_replay` | 高峰流式雪况回放：滚动稳健通道健康（冻住掩码/尖峰缩尾/弱层慢漂移）、系统自动暂缓推荐与理由审计、P95/RSS/吞吐门限基准 | `SnowConditionReplayer` / `PeakReplayBenchmark` / `CLI bench` / `CLI fault-replay` / `CLI fuzz` | `src/backcountry_chute_rank/snowpack_replay/`（兼容入口 `fault_replay.py`、`telemetry_replay.py`） | `tests/test_snowpack_replay.py` |
 
 ## 3. 关键边界条件与防错设计
 
@@ -30,6 +31,10 @@
 | 坡向配额舍入尾差 | 各自四舍五入造成配额之和偏离目标席位总数 | 基于 `Decimal` 向下取整后按最大余额与权重确定性补足差额，严格守恒 | `src/backcountry_chute_rank/slab_div_mix/service.py` | `tests/test_slab_div_mix.py::TestSlabDivMix::test_largest_remainder_conserves_exact_total_across_slate_sizes` |
 | 雪崩窗端点跨时区归属 | 相邻雪崩窗在整点交界重复剔除或遗漏 | 所有时间戳先归一至 UTC，严格判定 `start_utc <= dispatch_utc < end_utc` 半开区间 | `src/backcountry_chute_rank/avalanche_win_rerank/service.py` | `tests/test_avalanche_win_rerank.py::TestAvalancheWinRerank::test_adjacent_windows_and_mixed_timezone_offsets_no_overlap_no_gap` |
 | 并发策略写入覆盖与缓存陈旧 | 陈旧版本发布覆盖新版或更新策略后下游继续复用旧缓存 | SQLite `BEGIN IMMEDIATE` 校验 `expected_version` 拒绝陈旧提交，同时广播新 `config_hash` 立即清空精排、重排与账本摘要缓存 | `src/backcountry_chute_rank/chute_policy_vault/service.py` | `tests/test_chute_policy_vault.py::TestChutePolicyVault::test_stale_expected_version_rejected_without_overwriting_active` |
+| 单条极端读数数值溢出拖垮整批 | `1e308` 级有限读数经 Welford 缩放变为 `inf`，加权与 Helmholtz 公式产生 NaN 并抛出，同批其他沟道全部出不了分 | z-score 硬裁剪 + 非有限折叠、`score_batch` 单沟道异常隔离为 OOD 兜底、回放链路使用关闭缓存的无界增长实例 | `src/backcountry_chute_rank/chute_match_ranker/service.py` | `tests/test_snowpack_replay.py::TestFrozenChannelScoring::test_batch_with_inf_and_nan_extremes_keeps_normal_chute` |
+| 探头冻住连报恒值 | 单通道卡死若连累整查询降权，其他读数的正常变化无法反映到分数 | 滚动恒值运行检测 → 仅掩码该通道并按绝对权重质量重归一化，其余通道照常计分并在报告留 `FROZEN_PROBE_CHANNEL_STUCK_CONSTANT` | `src/backcountry_chute_rank/snowpack_replay/channel_health.py` | `tests/test_snowpack_replay.py::TestFrozenChannelScoring` / `TestReplayerHoldDecisions` |
+| 严滤尖峰误封与弱层慢失稳漏检 | 硬阈值滤除爆破尖峰虽少误封，却会把弱层通道每步很小的持续斜坡一起抹平 | MAD 稳健缩尾（尖峰不封沟）+ 单调运行守卫（斜坡不被当尖峰）+ OLS 趋势强度检测，HIGH 漂移由策略自动 `HOLD_WEAK_LAYER_SLOW_DESTABILIZATION` 并在评测报告给出中英文理由 | `src/backcountry_chute_rank/snowpack_replay/{channel_health,hold_policy}.py` | `tests/test_snowpack_replay.py::TestChannelHealth::test_slow_hoar_ramp_triggers_high_drift_but_no_spike` |
+| 高峰回放性能与内存回归 | 逐帧重跑完整排单或缓存按帧时间戳无限增长会使 P95/内存超过上一版 | 流式单遍处理、有界 deque/延迟数组、回放专用缓存关闭的 ranker/reranker；报告 P95/RSS/吞吐并对照上一版门限判定 | `src/backcountry_chute_rank/snowpack_replay/service.py` / `benchmark.py` | `tests/test_snowpack_replay.py::TestPeakBenchmark` |
 
 ## 4. 核心一致性与工程不变式
 

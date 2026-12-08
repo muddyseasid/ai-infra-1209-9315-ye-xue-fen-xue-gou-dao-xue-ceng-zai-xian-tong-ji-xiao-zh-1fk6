@@ -1,0 +1,2730 @@
+{
+  "scenario_id": "peak-replay-2026w07-mixed-faults",
+  "description": "高峰回放混合故障场景：west-ridge-04 弱层探头冻住恒值（其余通道正常变化）；east-sun-08 两次孤立爆破尖峰；north-deep-02 表层霜/弱层缓慢持续失稳。",
+  "dispatch_utc": "2026-02-15T20:00:00Z",
+  "config": {
+    "window": 16,
+    "frozen_run_length": 5,
+    "spike_k": 6.0,
+    "drift_min_samples": 8,
+    "drift_strength_threshold": 2.0,
+    "drift_high_strength": 2.4,
+    "drift_high_monotonic_fraction": 0.85,
+    "failure_ratio_hold": 0.5,
+    "p95_latency_limit_ms": 50.0,
+    "peak_memory_limit_mb": 256.0,
+    "min_throughput_conditions_per_sec": 5000.0
+  },
+  "expected_outcome": {
+    "final_hold_status": "HOLD",
+    "expected_reason_codes": [
+      "HOLD_WEAK_LAYER_SLOW_DESTABILIZATION",
+      "FROZEN_PROBE_CHANNEL_STUCK_CONSTANT",
+      "BLAST_SPIKE_ROBUST_WINSORIZED"
+    ],
+    "frozen_channel": "chute-west-ridge-04:hoar_layer_cm",
+    "drift_channel": "chute-north-deep-02:hoar_layer_cm",
+    "spike_channels": [
+      "chute-east-sun-08:wind_loading_index",
+      "chute-east-sun-08:solar_flux_wm2"
+    ],
+    "note": "尖峰被缩尾过滤且对应沟道仍出分；缓慢漂移触发系统暂缓推荐并在报告中给出理由。"
+  },
+  "frames": [
+    {
+      "seq": 0,
+      "ts": "2026-02-15T12:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.478,
+          "slab_density_kg_m3": 178.24,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 0.977,
+          "solar_flux_wm2": 165.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.967,
+          "slab_density_kg_m3": 184.0,
+          "wind_loading_index": 0.29,
+          "hoar_layer_cm": 1.131,
+          "solar_flux_wm2": 190.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.425,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.333,
+          "solar_flux_wm2": 254.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 257.6
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.077,
+          "slab_density_kg_m3": 187.02,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.104,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.119,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.947,
+          "solar_flux_wm2": 437.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.35,
+          "slab_density_kg_m3": 173.09,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.778,
+          "solar_flux_wm2": 154.6
+        }
+      }
+    },
+    {
+      "seq": 1,
+      "ts": "2026-02-15T12:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.668,
+          "slab_density_kg_m3": 178.82,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 1.016,
+          "solar_flux_wm2": 159.1
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.058,
+          "slab_density_kg_m3": 187.03,
+          "wind_loading_index": 0.3083,
+          "hoar_layer_cm": 1.179,
+          "solar_flux_wm2": 195.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.925,
+          "slab_density_kg_m3": 199.65,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.265,
+          "solar_flux_wm2": 265.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 44.897,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.543301,
+          "solar_flux_wm2": 258.1
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.748,
+          "slab_density_kg_m3": 188.98,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.045,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.457,
+          "slab_density_kg_m3": 230.03,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 2.007,
+          "solar_flux_wm2": 435.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.985,
+          "slab_density_kg_m3": 169.06,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.752,
+          "solar_flux_wm2": 148.0
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "ts": "2026-02-15T12:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.876,
+          "slab_density_kg_m3": 176.21,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 1.011,
+          "solar_flux_wm2": 150.3
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 42.179,
+          "slab_density_kg_m3": 188.41,
+          "wind_loading_index": 0.3094,
+          "hoar_layer_cm": 1.148,
+          "solar_flux_wm2": 194.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.07,
+          "slab_density_kg_m3": 200.97,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.213,
+          "solar_flux_wm2": 270.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 43.952,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.456699,
+          "solar_flux_wm2": 243.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.754,
+          "slab_density_kg_m3": 187.67,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.006,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 37.474,
+          "slab_density_kg_m3": 223.96,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 2.017,
+          "solar_flux_wm2": 425.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.673,
+          "slab_density_kg_m3": 165.47,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.707,
+          "solar_flux_wm2": 139.5
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "ts": "2026-02-15T12:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.777,
+          "slab_density_kg_m3": 171.63,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 0.963,
+          "solar_flux_wm2": 140.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 39.925,
+          "slab_density_kg_m3": 187.44,
+          "wind_loading_index": 0.2931,
+          "hoar_layer_cm": 1.069,
+          "solar_flux_wm2": 188.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.571,
+          "slab_density_kg_m3": 198.8,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.202,
+          "solar_flux_wm2": 266.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 40.106,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 219.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.631,
+          "slab_density_kg_m3": 183.71,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.004,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 35.546,
+          "slab_density_kg_m3": 220.26,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.972,
+          "solar_flux_wm2": 410.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 35.511,
+          "slab_density_kg_m3": 164.0,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.659,
+          "solar_flux_wm2": 131.2
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "ts": "2026-02-15T12:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.398,
+          "slab_density_kg_m3": 167.22,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 0.891,
+          "solar_flux_wm2": 131.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.013,
+          "slab_density_kg_m3": 184.82,
+          "wind_loading_index": 0.2768,
+          "hoar_layer_cm": 1.021,
+          "solar_flux_wm2": 177.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.0,
+          "slab_density_kg_m3": 194.4,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.236,
+          "solar_flux_wm2": 255.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 35.612,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.543301,
+          "solar_flux_wm2": 198.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.678,
+          "slab_density_kg_m3": 178.95,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.038,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 33.41,
+          "slab_density_kg_m3": 221.09,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 1.894,
+          "solar_flux_wm2": 395.5
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.87,
+          "slab_density_kg_m3": 165.34,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.626,
+          "solar_flux_wm2": 124.9
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "ts": "2026-02-15T12:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.109,
+          "slab_density_kg_m3": 165.05,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 0.823,
+          "solar_flux_wm2": 125.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.049,
+          "slab_density_kg_m3": 182.19,
+          "wind_loading_index": 0.2778,
+          "hoar_layer_cm": 1.052,
+          "solar_flux_wm2": 165.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.575,
+          "slab_density_kg_m3": 190.35,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.301,
+          "solar_flux_wm2": 240.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 33.103,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.456699,
+          "solar_flux_wm2": 190.0
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.883,
+          "slab_density_kg_m3": 175.61,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.096,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.881,
+          "slab_density_kg_m3": 225.97,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 1.818,
+          "solar_flux_wm2": 384.9
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 32.271,
+          "slab_density_kg_m3": 168.85,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.622,
+          "solar_flux_wm2": 122.1
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "ts": "2026-02-15T13:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.522,
+          "slab_density_kg_m3": 166.13,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 0.784,
+          "solar_flux_wm2": 123.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.339,
+          "slab_density_kg_m3": 181.22,
+          "wind_loading_index": 0.2961,
+          "hoar_layer_cm": 1.131,
+          "solar_flux_wm2": 154.1
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.075,
+          "slab_density_kg_m3": 189.03,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.365,
+          "solar_flux_wm2": 225.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 34.048,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 197.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.923,
+          "slab_density_kg_m3": 175.27,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.155,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.543,
+          "slab_density_kg_m3": 232.04,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.781,
+          "solar_flux_wm2": 382.2
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.22,
+          "slab_density_kg_m3": 172.91,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.648,
+          "solar_flux_wm2": 123.3
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "ts": "2026-02-15T13:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.332,
+          "slab_density_kg_m3": 169.96,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 0.789,
+          "solar_flux_wm2": 125.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.792,
+          "slab_density_kg_m3": 182.6,
+          "wind_loading_index": 0.3145,
+          "hoar_layer_cm": 1.179,
+          "solar_flux_wm2": 146.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.93,
+          "slab_density_kg_m3": 191.2,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.399,
+          "solar_flux_wm2": 214.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 37.894,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.543301,
+          "solar_flux_wm2": 218.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.252,
+          "slab_density_kg_m3": 178.07,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.194,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 32.526,
+          "slab_density_kg_m3": 235.74,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 1.799,
+          "solar_flux_wm2": 388.3
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.052,
+          "slab_density_kg_m3": 175.6,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.693,
+          "solar_flux_wm2": 128.4
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "ts": "2026-02-15T13:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.124,
+          "slab_density_kg_m3": 174.74,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 0.837,
+          "solar_flux_wm2": 130.9
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 40.946,
+          "slab_density_kg_m3": 185.63,
+          "wind_loading_index": 0.3155,
+          "hoar_layer_cm": 1.148,
+          "solar_flux_wm2": 144.0
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.429,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.386,
+          "solar_flux_wm2": 210.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.456699,
+          "solar_flux_wm2": 241.8
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.246,
+          "slab_density_kg_m3": 182.71,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.196,
+          "solar_flux_wm2": 184.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 34.454,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 1.865,
+          "solar_flux_wm2": 401.4
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.82,
+          "slab_density_kg_m3": 175.67,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.741,
+          "solar_flux_wm2": 136.1
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "ts": "2026-02-15T13:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.223,
+          "slab_density_kg_m3": 178.24,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 0.909,
+          "solar_flux_wm2": 139.7
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 43.117,
+          "slab_density_kg_m3": 188.67,
+          "wind_loading_index": 0.2992,
+          "hoar_layer_cm": 1.069,
+          "solar_flux_wm2": 147.7
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 39.0,
+          "slab_density_kg_m3": 199.65,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.333,
+          "solar_flux_wm2": 213.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 44.897,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 257.6
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.369,
+          "slab_density_kg_m3": 187.02,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.162,
+          "solar_flux_wm2": 176.2
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 36.59,
+          "slab_density_kg_m3": 230.03,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.947,
+          "solar_flux_wm2": 417.1
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.28,
+          "slab_density_kg_m3": 173.09,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.774,
+          "solar_flux_wm2": 144.7
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "ts": "2026-02-15T13:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.602,
+          "slab_density_kg_m3": 178.82,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 0.977,
+          "solar_flux_wm2": 149.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.616,
+          "slab_density_kg_m3": 190.04,
+          "wind_loading_index": 0.2829,
+          "hoar_layer_cm": 1.021,
+          "solar_flux_wm2": 156.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.425,
+          "slab_density_kg_m3": 200.97,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.265,
+          "solar_flux_wm2": 224.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 43.952,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.543301,
+          "solar_flux_wm2": 258.1
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.322,
+          "slab_density_kg_m3": 188.98,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.104,
+          "solar_flux_wm2": 171.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.119,
+          "slab_density_kg_m3": 223.96,
+          "wind_loading_index": 8.6,
+          "hoar_layer_cm": 2.007,
+          "solar_flux_wm2": 430.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 34.969,
+          "slab_density_kg_m3": 169.06,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.778,
+          "solar_flux_wm2": 152.3
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "ts": "2026-02-15T13:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.891,
+          "slab_density_kg_m3": 176.21,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 1.016,
+          "solar_flux_wm2": 158.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.967,
+          "slab_density_kg_m3": 189.07,
+          "wind_loading_index": 0.2839,
+          "hoar_layer_cm": 1.052,
+          "solar_flux_wm2": 168.3
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.925,
+          "slab_density_kg_m3": 198.8,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.213,
+          "solar_flux_wm2": 239.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 40.106,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.456699,
+          "solar_flux_wm2": 243.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.117,
+          "slab_density_kg_m3": 187.67,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.045,
+          "solar_flux_wm2": 171.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.457,
+          "slab_density_kg_m3": 220.26,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 2.017,
+          "solar_flux_wm2": 437.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.35,
+          "slab_density_kg_m3": 165.47,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.752,
+          "solar_flux_wm2": 157.0
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "ts": "2026-02-15T14:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.478,
+          "slab_density_kg_m3": 171.63,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 1.011,
+          "solar_flux_wm2": 164.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.058,
+          "slab_density_kg_m3": 186.45,
+          "wind_loading_index": 0.3022,
+          "hoar_layer_cm": 1.131,
+          "solar_flux_wm2": 180.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.07,
+          "slab_density_kg_m3": 194.4,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.202,
+          "solar_flux_wm2": 254.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 35.612,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 219.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.077,
+          "slab_density_kg_m3": 183.71,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.006,
+          "solar_flux_wm2": 176.2
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 37.474,
+          "slab_density_kg_m3": 221.09,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.972,
+          "solar_flux_wm2": 435.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.985,
+          "slab_density_kg_m3": 164.0,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.707,
+          "solar_flux_wm2": 157.8
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "ts": "2026-02-15T14:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.668,
+          "slab_density_kg_m3": 167.22,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 0.963,
+          "solar_flux_wm2": 167.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 42.179,
+          "slab_density_kg_m3": 183.82,
+          "wind_loading_index": 0.3206,
+          "hoar_layer_cm": 1.179,
+          "solar_flux_wm2": 190.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.571,
+          "slab_density_kg_m3": 190.35,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.236,
+          "solar_flux_wm2": 265.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 33.103,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 198.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.748,
+          "slab_density_kg_m3": 178.95,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.004,
+          "solar_flux_wm2": 184.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 35.546,
+          "slab_density_kg_m3": 225.97,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 1.894,
+          "solar_flux_wm2": 425.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.673,
+          "slab_density_kg_m3": 165.34,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.659,
+          "solar_flux_wm2": 154.6
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "ts": "2026-02-15T14:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.876,
+          "slab_density_kg_m3": 165.05,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 0.891,
+          "solar_flux_wm2": 165.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 39.925,
+          "slab_density_kg_m3": 182.86,
+          "wind_loading_index": 0.3216,
+          "hoar_layer_cm": 1.148,
+          "solar_flux_wm2": 195.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.0,
+          "slab_density_kg_m3": 189.03,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.301,
+          "solar_flux_wm2": 270.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 34.048,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 190.0
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.754,
+          "slab_density_kg_m3": 175.61,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.038,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 33.41,
+          "slab_density_kg_m3": 232.04,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 1.818,
+          "solar_flux_wm2": 410.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 35.511,
+          "slab_density_kg_m3": 168.85,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.626,
+          "solar_flux_wm2": 148.0
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "ts": "2026-02-15T14:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.777,
+          "slab_density_kg_m3": 166.13,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 0.823,
+          "solar_flux_wm2": 159.1
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.013,
+          "slab_density_kg_m3": 184.23,
+          "wind_loading_index": 0.3053,
+          "hoar_layer_cm": 1.069,
+          "solar_flux_wm2": 194.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.575,
+          "slab_density_kg_m3": 191.2,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.365,
+          "solar_flux_wm2": 266.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 37.894,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 197.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.631,
+          "slab_density_kg_m3": 175.27,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.096,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.881,
+          "slab_density_kg_m3": 235.74,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.781,
+          "solar_flux_wm2": 395.5
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.87,
+          "slab_density_kg_m3": 172.91,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.622,
+          "solar_flux_wm2": 139.5
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "ts": "2026-02-15T14:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.398,
+          "slab_density_kg_m3": 169.96,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 0.784,
+          "solar_flux_wm2": 150.3
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.049,
+          "slab_density_kg_m3": 187.27,
+          "wind_loading_index": 0.289,
+          "hoar_layer_cm": 1.021,
+          "solar_flux_wm2": 188.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.075,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.399,
+          "solar_flux_wm2": 255.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 218.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.678,
+          "slab_density_kg_m3": 178.07,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.155,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.543,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 1.799,
+          "solar_flux_wm2": 384.9
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 32.271,
+          "slab_density_kg_m3": 175.6,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.648,
+          "solar_flux_wm2": 131.2
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "ts": "2026-02-15T14:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.109,
+          "slab_density_kg_m3": 174.74,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 0.789,
+          "solar_flux_wm2": 140.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.339,
+          "slab_density_kg_m3": 190.3,
+          "wind_loading_index": 0.29,
+          "hoar_layer_cm": 1.052,
+          "solar_flux_wm2": 177.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.93,
+          "slab_density_kg_m3": 199.65,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.386,
+          "solar_flux_wm2": 240.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 44.897,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 241.8
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.883,
+          "slab_density_kg_m3": 182.71,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.194,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 32.526,
+          "slab_density_kg_m3": 230.03,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 1.865,
+          "solar_flux_wm2": 382.2
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.22,
+          "slab_density_kg_m3": 175.67,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.693,
+          "solar_flux_wm2": 124.9
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "ts": "2026-02-15T15:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.522,
+          "slab_density_kg_m3": 178.24,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 0.837,
+          "solar_flux_wm2": 131.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.792,
+          "slab_density_kg_m3": 191.67,
+          "wind_loading_index": 0.3084,
+          "hoar_layer_cm": 1.131,
+          "solar_flux_wm2": 165.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.429,
+          "slab_density_kg_m3": 200.97,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.333,
+          "solar_flux_wm2": 225.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 43.952,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 257.6
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.923,
+          "slab_density_kg_m3": 187.02,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.196,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 34.454,
+          "slab_density_kg_m3": 223.96,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.947,
+          "solar_flux_wm2": 388.3
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.052,
+          "slab_density_kg_m3": 173.09,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.741,
+          "solar_flux_wm2": 122.1
+        }
+      }
+    },
+    {
+      "seq": 19,
+      "ts": "2026-02-15T15:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.332,
+          "slab_density_kg_m3": 178.82,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 0.909,
+          "solar_flux_wm2": 125.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 40.946,
+          "slab_density_kg_m3": 190.71,
+          "wind_loading_index": 0.3267,
+          "hoar_layer_cm": 1.179,
+          "solar_flux_wm2": 154.1
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 39.0,
+          "slab_density_kg_m3": 198.8,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.265,
+          "solar_flux_wm2": 214.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 40.106,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 258.1
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.252,
+          "slab_density_kg_m3": 188.98,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.162,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 36.59,
+          "slab_density_kg_m3": 220.26,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 2.007,
+          "solar_flux_wm2": 401.4
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.82,
+          "slab_density_kg_m3": 169.06,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.774,
+          "solar_flux_wm2": 123.3
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "ts": "2026-02-15T15:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.124,
+          "slab_density_kg_m3": 176.21,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 0.977,
+          "solar_flux_wm2": 123.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 43.117,
+          "slab_density_kg_m3": 188.08,
+          "wind_loading_index": 0.3277,
+          "hoar_layer_cm": 1.148,
+          "solar_flux_wm2": 146.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.425,
+          "slab_density_kg_m3": 194.4,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.213,
+          "solar_flux_wm2": 210.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 35.612,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 243.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.246,
+          "slab_density_kg_m3": 187.67,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.104,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.119,
+          "slab_density_kg_m3": 221.09,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 2.017,
+          "solar_flux_wm2": 417.1
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.28,
+          "slab_density_kg_m3": 165.47,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.778,
+          "solar_flux_wm2": 128.4
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "ts": "2026-02-15T15:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.223,
+          "slab_density_kg_m3": 171.63,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 1.016,
+          "solar_flux_wm2": 125.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.616,
+          "slab_density_kg_m3": 185.46,
+          "wind_loading_index": 0.3114,
+          "hoar_layer_cm": 1.069,
+          "solar_flux_wm2": 144.0
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.925,
+          "slab_density_kg_m3": 190.35,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.202,
+          "solar_flux_wm2": 213.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 33.103,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 219.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.369,
+          "slab_density_kg_m3": 183.71,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.045,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.457,
+          "slab_density_kg_m3": 225.97,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.972,
+          "solar_flux_wm2": 430.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 34.969,
+          "slab_density_kg_m3": 164.0,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.752,
+          "solar_flux_wm2": 136.1
+        }
+      }
+    },
+    {
+      "seq": 22,
+      "ts": "2026-02-15T15:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.602,
+          "slab_density_kg_m3": 167.22,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 1.011,
+          "solar_flux_wm2": 130.9
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.967,
+          "slab_density_kg_m3": 184.49,
+          "wind_loading_index": 0.2951,
+          "hoar_layer_cm": 1.021,
+          "solar_flux_wm2": 147.7
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.07,
+          "slab_density_kg_m3": 189.03,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.236,
+          "solar_flux_wm2": 224.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 34.048,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 198.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.322,
+          "slab_density_kg_m3": 178.95,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.006,
+          "solar_flux_wm2": 184.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 37.474,
+          "slab_density_kg_m3": 232.04,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 1.894,
+          "solar_flux_wm2": 437.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.35,
+          "slab_density_kg_m3": 165.34,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.707,
+          "solar_flux_wm2": 144.7
+        }
+      }
+    },
+    {
+      "seq": 23,
+      "ts": "2026-02-15T15:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.891,
+          "slab_density_kg_m3": 165.05,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 0.963,
+          "solar_flux_wm2": 139.7
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.058,
+          "slab_density_kg_m3": 185.87,
+          "wind_loading_index": 0.2961,
+          "hoar_layer_cm": 1.052,
+          "solar_flux_wm2": 156.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.571,
+          "slab_density_kg_m3": 191.2,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.301,
+          "solar_flux_wm2": 239.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 37.894,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 190.0
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.117,
+          "slab_density_kg_m3": 175.61,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.004,
+          "solar_flux_wm2": 176.2
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 35.546,
+          "slab_density_kg_m3": 235.74,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 1.818,
+          "solar_flux_wm2": 435.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.985,
+          "slab_density_kg_m3": 168.85,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.659,
+          "solar_flux_wm2": 152.3
+        }
+      }
+    },
+    {
+      "seq": 24,
+      "ts": "2026-02-15T16:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.478,
+          "slab_density_kg_m3": 166.13,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 0.891,
+          "solar_flux_wm2": 149.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 42.179,
+          "slab_density_kg_m3": 188.9,
+          "wind_loading_index": 0.3145,
+          "hoar_layer_cm": 1.131,
+          "solar_flux_wm2": 168.3
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.0,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.365,
+          "solar_flux_wm2": 254.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 197.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.077,
+          "slab_density_kg_m3": 175.27,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.038,
+          "solar_flux_wm2": 171.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 33.41,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.781,
+          "solar_flux_wm2": 425.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.673,
+          "slab_density_kg_m3": 172.91,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.626,
+          "solar_flux_wm2": 157.0
+        }
+      }
+    },
+    {
+      "seq": 25,
+      "ts": "2026-02-15T16:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.668,
+          "slab_density_kg_m3": 169.96,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 0.823,
+          "solar_flux_wm2": 158.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 39.925,
+          "slab_density_kg_m3": 191.93,
+          "wind_loading_index": 0.3328,
+          "hoar_layer_cm": 1.179,
+          "solar_flux_wm2": 180.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.575,
+          "slab_density_kg_m3": 199.65,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.399,
+          "solar_flux_wm2": 265.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 44.897,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 218.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.748,
+          "slab_density_kg_m3": 178.07,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.096,
+          "solar_flux_wm2": 171.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.881,
+          "slab_density_kg_m3": 230.03,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 1.799,
+          "solar_flux_wm2": 410.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 35.511,
+          "slab_density_kg_m3": 175.6,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.622,
+          "solar_flux_wm2": 157.8
+        }
+      }
+    },
+    {
+      "seq": 26,
+      "ts": "2026-02-15T16:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.876,
+          "slab_density_kg_m3": 174.74,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 0.784,
+          "solar_flux_wm2": 164.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.013,
+          "slab_density_kg_m3": 193.31,
+          "wind_loading_index": 0.3339,
+          "hoar_layer_cm": 1.148,
+          "solar_flux_wm2": 190.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.075,
+          "slab_density_kg_m3": 200.97,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.386,
+          "solar_flux_wm2": 270.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 43.952,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 241.8
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.754,
+          "slab_density_kg_m3": 182.71,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.155,
+          "solar_flux_wm2": 176.2
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.543,
+          "slab_density_kg_m3": 223.96,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 1.865,
+          "solar_flux_wm2": 395.5
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.87,
+          "slab_density_kg_m3": 175.67,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.648,
+          "solar_flux_wm2": 154.6
+        }
+      }
+    },
+    {
+      "seq": 27,
+      "ts": "2026-02-15T16:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.777,
+          "slab_density_kg_m3": 178.24,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 0.789,
+          "solar_flux_wm2": 167.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.049,
+          "slab_density_kg_m3": 192.34,
+          "wind_loading_index": 0.3176,
+          "hoar_layer_cm": 1.069,
+          "solar_flux_wm2": 195.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.93,
+          "slab_density_kg_m3": 198.8,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.333,
+          "solar_flux_wm2": 266.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 40.106,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 257.6
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.631,
+          "slab_density_kg_m3": 187.02,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.194,
+          "solar_flux_wm2": 184.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 32.526,
+          "slab_density_kg_m3": 220.26,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.947,
+          "solar_flux_wm2": 384.9
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 32.271,
+          "slab_density_kg_m3": 173.09,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.693,
+          "solar_flux_wm2": 148.0
+        }
+      }
+    },
+    {
+      "seq": 28,
+      "ts": "2026-02-15T16:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.398,
+          "slab_density_kg_m3": 178.82,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 0.837,
+          "solar_flux_wm2": 165.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.339,
+          "slab_density_kg_m3": 189.71,
+          "wind_loading_index": 0.3013,
+          "hoar_layer_cm": 1.1,
+          "solar_flux_wm2": 194.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.429,
+          "slab_density_kg_m3": 194.4,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.265,
+          "solar_flux_wm2": 255.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 35.612,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 258.1
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.678,
+          "slab_density_kg_m3": 188.98,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.196,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 34.454,
+          "slab_density_kg_m3": 221.09,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 2.007,
+          "solar_flux_wm2": 382.2
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.22,
+          "slab_density_kg_m3": 169.06,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.741,
+          "solar_flux_wm2": 139.5
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "ts": "2026-02-15T16:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.109,
+          "slab_density_kg_m3": 176.21,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 0.909,
+          "solar_flux_wm2": 159.1
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.792,
+          "slab_density_kg_m3": 187.09,
+          "wind_loading_index": 0.3023,
+          "hoar_layer_cm": 1.147,
+          "solar_flux_wm2": 188.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 39.0,
+          "slab_density_kg_m3": 190.35,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.213,
+          "solar_flux_wm2": 240.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 33.103,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 243.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.883,
+          "slab_density_kg_m3": 187.67,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.162,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 36.59,
+          "slab_density_kg_m3": 225.97,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 2.017,
+          "solar_flux_wm2": 388.3
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.052,
+          "slab_density_kg_m3": 165.47,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.774,
+          "solar_flux_wm2": 131.2
+        }
+      }
+    },
+    {
+      "seq": 30,
+      "ts": "2026-02-15T17:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.522,
+          "slab_density_kg_m3": 171.63,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 0.977,
+          "solar_flux_wm2": 150.3
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 40.946,
+          "slab_density_kg_m3": 186.12,
+          "wind_loading_index": 0.3206,
+          "hoar_layer_cm": 1.215,
+          "solar_flux_wm2": 177.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.425,
+          "slab_density_kg_m3": 189.03,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.202,
+          "solar_flux_wm2": 225.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 34.048,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 219.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.923,
+          "slab_density_kg_m3": 183.71,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.104,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.119,
+          "slab_density_kg_m3": 232.04,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.972,
+          "solar_flux_wm2": 1520.0
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.82,
+          "slab_density_kg_m3": 164.0,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.778,
+          "solar_flux_wm2": 124.9
+        }
+      }
+    },
+    {
+      "seq": 31,
+      "ts": "2026-02-15T17:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.332,
+          "slab_density_kg_m3": 167.22,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 1.016,
+          "solar_flux_wm2": 140.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 43.117,
+          "slab_density_kg_m3": 187.5,
+          "wind_loading_index": 0.339,
+          "hoar_layer_cm": 1.295,
+          "solar_flux_wm2": 165.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.925,
+          "slab_density_kg_m3": 191.2,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.236,
+          "solar_flux_wm2": 214.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 37.894,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 198.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.252,
+          "slab_density_kg_m3": 178.95,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.045,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.457,
+          "slab_density_kg_m3": 235.74,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 1.894,
+          "solar_flux_wm2": 417.1
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.28,
+          "slab_density_kg_m3": 165.34,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.752,
+          "solar_flux_wm2": 122.1
+        }
+      }
+    },
+    {
+      "seq": 32,
+      "ts": "2026-02-15T17:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.124,
+          "slab_density_kg_m3": 165.05,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 1.011,
+          "solar_flux_wm2": 131.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.616,
+          "slab_density_kg_m3": 190.53,
+          "wind_loading_index": 0.34,
+          "hoar_layer_cm": 1.384,
+          "solar_flux_wm2": 154.1
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.07,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.301,
+          "solar_flux_wm2": 210.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 190.0
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.246,
+          "slab_density_kg_m3": 175.61,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.006,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 37.474,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 1.818,
+          "solar_flux_wm2": 430.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 34.969,
+          "slab_density_kg_m3": 168.85,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.707,
+          "solar_flux_wm2": 123.3
+        }
+      }
+    },
+    {
+      "seq": 33,
+      "ts": "2026-02-15T17:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.223,
+          "slab_density_kg_m3": 166.13,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 0.963,
+          "solar_flux_wm2": 125.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.967,
+          "slab_density_kg_m3": 193.56,
+          "wind_loading_index": 0.3237,
+          "hoar_layer_cm": 1.479,
+          "solar_flux_wm2": 146.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.571,
+          "slab_density_kg_m3": 199.65,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.365,
+          "solar_flux_wm2": 213.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 44.897,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 197.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.369,
+          "slab_density_kg_m3": 175.27,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.004,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 35.546,
+          "slab_density_kg_m3": 230.03,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.781,
+          "solar_flux_wm2": 437.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.35,
+          "slab_density_kg_m3": 172.91,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.659,
+          "solar_flux_wm2": 128.4
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "ts": "2026-02-15T17:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.602,
+          "slab_density_kg_m3": 169.96,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 0.891,
+          "solar_flux_wm2": 123.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.058,
+          "slab_density_kg_m3": 194.94,
+          "wind_loading_index": 0.3074,
+          "hoar_layer_cm": 1.581,
+          "solar_flux_wm2": 144.0
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.0,
+          "slab_density_kg_m3": 200.97,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.399,
+          "solar_flux_wm2": 224.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 43.952,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 218.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.322,
+          "slab_density_kg_m3": 178.07,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.038,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 33.41,
+          "slab_density_kg_m3": 223.96,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 1.799,
+          "solar_flux_wm2": 435.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.985,
+          "slab_density_kg_m3": 175.6,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.626,
+          "solar_flux_wm2": 136.1
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "ts": "2026-02-15T17:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.891,
+          "slab_density_kg_m3": 174.74,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 0.823,
+          "solar_flux_wm2": 125.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 42.179,
+          "slab_density_kg_m3": 193.97,
+          "wind_loading_index": 0.3084,
+          "hoar_layer_cm": 1.688,
+          "solar_flux_wm2": 147.7
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.575,
+          "slab_density_kg_m3": 198.8,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.386,
+          "solar_flux_wm2": 239.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 40.106,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 241.8
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.117,
+          "slab_density_kg_m3": 182.71,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.096,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.881,
+          "slab_density_kg_m3": 220.26,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 1.865,
+          "solar_flux_wm2": 425.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.673,
+          "slab_density_kg_m3": 175.67,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.622,
+          "solar_flux_wm2": 144.7
+        }
+      }
+    },
+    {
+      "seq": 36,
+      "ts": "2026-02-15T18:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.478,
+          "slab_density_kg_m3": 178.24,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 0.784,
+          "solar_flux_wm2": 130.9
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 39.925,
+          "slab_density_kg_m3": 191.35,
+          "wind_loading_index": 0.3267,
+          "hoar_layer_cm": 1.799,
+          "solar_flux_wm2": 156.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.075,
+          "slab_density_kg_m3": 194.4,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.333,
+          "solar_flux_wm2": 254.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 35.612,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 257.6
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.077,
+          "slab_density_kg_m3": 187.02,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.155,
+          "solar_flux_wm2": 184.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.543,
+          "slab_density_kg_m3": 221.09,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.947,
+          "solar_flux_wm2": 410.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 35.511,
+          "slab_density_kg_m3": 173.09,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.648,
+          "solar_flux_wm2": 152.3
+        }
+      }
+    },
+    {
+      "seq": 37,
+      "ts": "2026-02-15T18:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.668,
+          "slab_density_kg_m3": 178.82,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 0.789,
+          "solar_flux_wm2": 139.7
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.013,
+          "slab_density_kg_m3": 188.72,
+          "wind_loading_index": 0.3451,
+          "hoar_layer_cm": 1.915,
+          "solar_flux_wm2": 168.3
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.93,
+          "slab_density_kg_m3": 190.35,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.265,
+          "solar_flux_wm2": 265.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 33.103,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 258.1
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.748,
+          "slab_density_kg_m3": 188.98,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.194,
+          "solar_flux_wm2": 176.2
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 32.526,
+          "slab_density_kg_m3": 225.97,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 2.007,
+          "solar_flux_wm2": 395.5
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.87,
+          "slab_density_kg_m3": 169.06,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.693,
+          "solar_flux_wm2": 157.0
+        }
+      }
+    },
+    {
+      "seq": 38,
+      "ts": "2026-02-15T18:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.876,
+          "slab_density_kg_m3": 176.21,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 0.837,
+          "solar_flux_wm2": 149.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.049,
+          "slab_density_kg_m3": 187.76,
+          "wind_loading_index": 0.3461,
+          "hoar_layer_cm": 2.034,
+          "solar_flux_wm2": 180.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.429,
+          "slab_density_kg_m3": 189.03,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.213,
+          "solar_flux_wm2": 270.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 34.048,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 243.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.754,
+          "slab_density_kg_m3": 187.67,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.196,
+          "solar_flux_wm2": 171.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 34.454,
+          "slab_density_kg_m3": 232.04,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 2.017,
+          "solar_flux_wm2": 384.9
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 32.271,
+          "slab_density_kg_m3": 165.47,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.741,
+          "solar_flux_wm2": 157.8
+        }
+      }
+    },
+    {
+      "seq": 39,
+      "ts": "2026-02-15T18:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 48.777,
+          "slab_density_kg_m3": 171.63,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 0.909,
+          "solar_flux_wm2": 158.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 37.339,
+          "slab_density_kg_m3": 189.13,
+          "wind_loading_index": 0.3298,
+          "hoar_layer_cm": 2.157,
+          "solar_flux_wm2": 190.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 39.0,
+          "slab_density_kg_m3": 191.2,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.202,
+          "solar_flux_wm2": 266.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 37.894,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 219.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.631,
+          "slab_density_kg_m3": 183.71,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.162,
+          "solar_flux_wm2": 171.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 36.59,
+          "slab_density_kg_m3": 235.74,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.972,
+          "solar_flux_wm2": 382.2
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.22,
+          "slab_density_kg_m3": 164.0,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.774,
+          "solar_flux_wm2": 154.6
+        }
+      }
+    },
+    {
+      "seq": 40,
+      "ts": "2026-02-15T18:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 47.398,
+          "slab_density_kg_m3": 167.22,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 0.977,
+          "solar_flux_wm2": 164.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.792,
+          "slab_density_kg_m3": 192.16,
+          "wind_loading_index": 0.3135,
+          "hoar_layer_cm": 2.284,
+          "solar_flux_wm2": 195.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.425,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.236,
+          "solar_flux_wm2": 255.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 198.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 37.678,
+          "slab_density_kg_m3": 178.95,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.104,
+          "solar_flux_wm2": 176.2
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.119,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 1.894,
+          "solar_flux_wm2": 388.3
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.052,
+          "slab_density_kg_m3": 165.34,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.778,
+          "solar_flux_wm2": 148.0
+        }
+      }
+    },
+    {
+      "seq": 41,
+      "ts": "2026-02-15T18:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.109,
+          "slab_density_kg_m3": 165.05,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 1.016,
+          "solar_flux_wm2": 167.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 40.946,
+          "slab_density_kg_m3": 195.2,
+          "wind_loading_index": 0.3145,
+          "hoar_layer_cm": 2.414,
+          "solar_flux_wm2": 194.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.925,
+          "slab_density_kg_m3": 199.65,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.301,
+          "solar_flux_wm2": 240.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 44.897,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 190.0
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 38.883,
+          "slab_density_kg_m3": 175.61,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.045,
+          "solar_flux_wm2": 184.6
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 38.457,
+          "slab_density_kg_m3": 230.03,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 1.818,
+          "solar_flux_wm2": 401.4
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 31.82,
+          "slab_density_kg_m3": 168.85,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.752,
+          "solar_flux_wm2": 139.5
+        }
+      }
+    },
+    {
+      "seq": 42,
+      "ts": "2026-02-15T19:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.522,
+          "slab_density_kg_m3": 166.13,
+          "wind_loading_index": 0.2479,
+          "hoar_layer_cm": 1.011,
+          "solar_flux_wm2": 165.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 43.117,
+          "slab_density_kg_m3": 196.57,
+          "wind_loading_index": 0.3329,
+          "hoar_layer_cm": 2.547,
+          "solar_flux_wm2": 188.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.07,
+          "slab_density_kg_m3": 200.97,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.365,
+          "solar_flux_wm2": 225.6
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 43.952,
+          "slab_density_kg_m3": 197.57,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 197.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 40.923,
+          "slab_density_kg_m3": 175.27,
+          "wind_loading_index": 0.32,
+          "hoar_layer_cm": 1.006,
+          "solar_flux_wm2": 195.0
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 37.474,
+          "slab_density_kg_m3": 223.96,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.781,
+          "solar_flux_wm2": 417.1
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.28,
+          "slab_density_kg_m3": 172.91,
+          "wind_loading_index": 0.2393,
+          "hoar_layer_cm": 0.707,
+          "solar_flux_wm2": 131.2
+        }
+      }
+    },
+    {
+      "seq": 43,
+      "ts": "2026-02-15T19:10:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.332,
+          "slab_density_kg_m3": 169.96,
+          "wind_loading_index": 0.2756,
+          "hoar_layer_cm": 0.963,
+          "solar_flux_wm2": 159.1
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.616,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.3512,
+          "hoar_layer_cm": 2.682,
+          "solar_flux_wm2": 177.9
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.571,
+          "slab_density_kg_m3": 198.8,
+          "wind_loading_index": 0.3685,
+          "hoar_layer_cm": 1.399,
+          "solar_flux_wm2": 214.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 40.106,
+          "slab_density_kg_m3": 192.7,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 218.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.252,
+          "slab_density_kg_m3": 178.07,
+          "wind_loading_index": 0.304,
+          "hoar_layer_cm": 1.004,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 35.546,
+          "slab_density_kg_m3": 220.26,
+          "wind_loading_index": 0.4693,
+          "hoar_layer_cm": 1.799,
+          "solar_flux_wm2": 430.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 34.969,
+          "slab_density_kg_m3": 175.6,
+          "wind_loading_index": 0.25,
+          "hoar_layer_cm": 0.659,
+          "solar_flux_wm2": 124.9
+        }
+      }
+    },
+    {
+      "seq": 44,
+      "ts": "2026-02-15T19:20:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.124,
+          "slab_density_kg_m3": 174.74,
+          "wind_loading_index": 0.2765,
+          "hoar_layer_cm": 0.891,
+          "solar_flux_wm2": 150.3
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.967,
+          "slab_density_kg_m3": 192.98,
+          "wind_loading_index": 0.3522,
+          "hoar_layer_cm": 2.821,
+          "solar_flux_wm2": 165.5
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.0,
+          "slab_density_kg_m3": 194.4,
+          "wind_loading_index": 0.33,
+          "hoar_layer_cm": 1.386,
+          "solar_flux_wm2": 210.0
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 35.612,
+          "slab_density_kg_m3": 185.79,
+          "wind_loading_index": 0.3555,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 241.8
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.246,
+          "slab_density_kg_m3": 182.71,
+          "wind_loading_index": 0.27,
+          "hoar_layer_cm": 1.038,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 33.41,
+          "slab_density_kg_m3": 221.09,
+          "wind_loading_index": 0.4604,
+          "hoar_layer_cm": 1.865,
+          "solar_flux_wm2": 437.6
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.35,
+          "slab_density_kg_m3": 175.67,
+          "wind_loading_index": 0.2381,
+          "hoar_layer_cm": 0.626,
+          "solar_flux_wm2": 122.1
+        }
+      }
+    },
+    {
+      "seq": 45,
+      "ts": "2026-02-15T19:30:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 39.223,
+          "slab_density_kg_m3": 178.24,
+          "wind_loading_index": 0.2498,
+          "hoar_layer_cm": 0.823,
+          "solar_flux_wm2": 140.5
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 44.058,
+          "slab_density_kg_m3": 190.36,
+          "wind_loading_index": 0.3359,
+          "hoar_layer_cm": 2.962,
+          "solar_flux_wm2": 154.1
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 33.575,
+          "slab_density_kg_m3": 190.35,
+          "wind_loading_index": 0.3015,
+          "hoar_layer_cm": 1.333,
+          "solar_flux_wm2": 213.7
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 33.103,
+          "slab_density_kg_m3": 182.06,
+          "wind_loading_index": 0.3438,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 257.6
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.369,
+          "slab_density_kg_m3": 187.02,
+          "wind_loading_index": 0.2435,
+          "hoar_layer_cm": 1.096,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.881,
+          "slab_density_kg_m3": 225.97,
+          "wind_loading_index": 0.4311,
+          "hoar_layer_cm": 1.947,
+          "solar_flux_wm2": 435.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.985,
+          "slab_density_kg_m3": 173.09,
+          "wind_loading_index": 0.2125,
+          "hoar_layer_cm": 0.622,
+          "solar_flux_wm2": 123.3
+        }
+      }
+    },
+    {
+      "seq": 46,
+      "ts": "2026-02-15T19:40:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 40.602,
+          "slab_density_kg_m3": 178.82,
+          "wind_loading_index": 0.2158,
+          "hoar_layer_cm": 0.784,
+          "solar_flux_wm2": 131.6
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 42.179,
+          "slab_density_kg_m3": 189.39,
+          "wind_loading_index": 0.3196,
+          "hoar_layer_cm": 3.106,
+          "solar_flux_wm2": 146.4
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 35.075,
+          "slab_density_kg_m3": 189.03,
+          "wind_loading_index": 0.3115,
+          "hoar_layer_cm": 1.265,
+          "solar_flux_wm2": 224.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 34.048,
+          "slab_density_kg_m3": 184.3,
+          "wind_loading_index": 0.2854,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 258.1
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 46.322,
+          "slab_density_kg_m3": 188.98,
+          "wind_loading_index": 0.2445,
+          "hoar_layer_cm": 1.155,
+          "solar_flux_wm2": 218.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 31.543,
+          "slab_density_kg_m3": 232.04,
+          "wind_loading_index": 0.4107,
+          "hoar_layer_cm": 2.007,
+          "solar_flux_wm2": 425.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 36.673,
+          "slab_density_kg_m3": 169.06,
+          "wind_loading_index": 0.1926,
+          "hoar_layer_cm": 0.648,
+          "solar_flux_wm2": 128.4
+        }
+      }
+    },
+    {
+      "seq": 47,
+      "ts": "2026-02-15T19:50:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 42.891,
+          "slab_density_kg_m3": 176.21,
+          "wind_loading_index": 0.2,
+          "hoar_layer_cm": 0.789,
+          "solar_flux_wm2": 125.4
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 39.925,
+          "slab_density_kg_m3": 190.76,
+          "wind_loading_index": 0.3206,
+          "hoar_layer_cm": 3.252,
+          "solar_flux_wm2": 144.0
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 36.93,
+          "slab_density_kg_m3": 191.2,
+          "wind_loading_index": 0.35,
+          "hoar_layer_cm": 1.213,
+          "solar_flux_wm2": 239.3
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 37.894,
+          "slab_density_kg_m3": 190.84,
+          "wind_loading_index": 0.261,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 243.2
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 45.117,
+          "slab_density_kg_m3": 187.67,
+          "wind_loading_index": 0.2722,
+          "hoar_layer_cm": 1.194,
+          "solar_flux_wm2": 213.8
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 32.526,
+          "slab_density_kg_m3": 235.74,
+          "wind_loading_index": 0.4196,
+          "hoar_layer_cm": 2.017,
+          "solar_flux_wm2": 410.8
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 35.511,
+          "slab_density_kg_m3": 165.47,
+          "wind_loading_index": 0.1933,
+          "hoar_layer_cm": 0.693,
+          "solar_flux_wm2": 136.1
+        }
+      }
+    },
+    {
+      "seq": 48,
+      "ts": "2026-02-15T20:00:00Z",
+      "readings": {
+        "chute-north-shadow-01": {
+          "powder_depth_cm": 45.478,
+          "slab_density_kg_m3": 171.63,
+          "wind_loading_index": 0.2143,
+          "hoar_layer_cm": 0.837,
+          "solar_flux_wm2": 123.0
+        },
+        "chute-north-deep-02": {
+          "powder_depth_cm": 38.013,
+          "slab_density_kg_m3": 193.8,
+          "wind_loading_index": 0.339,
+          "hoar_layer_cm": 3.4,
+          "solar_flux_wm2": 147.7
+        },
+        "chute-east-apron-03": {
+          "powder_depth_cm": 38.429,
+          "slab_density_kg_m3": 195.6,
+          "wind_loading_index": 0.3785,
+          "hoar_layer_cm": 1.202,
+          "solar_flux_wm2": 254.4
+        },
+        "chute-west-ridge-04": {
+          "powder_depth_cm": 42.388,
+          "slab_density_kg_m3": 196.74,
+          "wind_loading_index": 0.3043,
+          "hoar_layer_cm": 1.5,
+          "solar_flux_wm2": 219.7
+        },
+        "chute-west-alpine-12": {
+          "powder_depth_cm": 43.077,
+          "slab_density_kg_m3": 183.71,
+          "wind_loading_index": 0.3058,
+          "hoar_layer_cm": 1.196,
+          "solar_flux_wm2": 205.4
+        },
+        "chute-east-sun-08": {
+          "powder_depth_cm": 34.454,
+          "slab_density_kg_m3": 234.91,
+          "wind_loading_index": 0.4489,
+          "hoar_layer_cm": 1.972,
+          "solar_flux_wm2": 395.5
+        },
+        "chute-north-tree-10": {
+          "powder_depth_cm": 33.87,
+          "slab_density_kg_m3": 164.0,
+          "wind_loading_index": 0.2141,
+          "hoar_layer_cm": 0.741,
+          "solar_flux_wm2": 144.7
+        }
+      }
+    }
+  ]
+}

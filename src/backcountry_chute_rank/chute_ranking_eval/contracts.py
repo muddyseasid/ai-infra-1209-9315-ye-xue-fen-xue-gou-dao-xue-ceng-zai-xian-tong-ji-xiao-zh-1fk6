@@ -1,4 +1,4 @@
-"""Contracts for offline couloir ranking quality, diversity, and safety evaluation."""
+"""Contracts for offline couloir ranking quality, diversity, safety, calibration, and hold audit."""
 
 from __future__ import annotations
 
@@ -19,6 +19,11 @@ class QueryEvalMetric:
     calibrated_ece: float
     empty_relevant_flag: bool
     status_code: str
+    hold_status: str = "RECOMMEND"
+    hold_held: bool = False
+    hold_reason_codes: tuple[str, ...] = field(default_factory=tuple)
+    hold_reasons: tuple[str, ...] = field(default_factory=tuple)
+    snow_calibration: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -31,6 +36,11 @@ class QueryEvalMetric:
             "calibrated_ece": self.calibrated_ece,
             "empty_relevant_flag": self.empty_relevant_flag,
             "status_code": self.status_code,
+            "hold_status": self.hold_status,
+            "hold_held": self.hold_held,
+            "hold_reason_codes": list(self.hold_reason_codes),
+            "hold_reasons": list(self.hold_reasons),
+            "snow_calibration": self.snow_calibration,
         }
 
 
@@ -49,6 +59,10 @@ class BenchEvaluationReport:
     mean_calibrated_ece: float
     batch_invariance_max_diff: float
     query_metrics: tuple[QueryEvalMetric, ...] = field(default_factory=tuple)
+    hold_decisions: tuple[Any, ...] = field(default_factory=tuple)
+    replay_summary: dict[str, Any] | None = None
+    calibration_summary: dict[str, Any] | None = None
+    hold_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -62,5 +76,13 @@ class BenchEvaluationReport:
             "mean_raw_ece": self.mean_raw_ece,
             "mean_calibrated_ece": self.mean_calibrated_ece,
             "batch_invariance_max_diff": self.batch_invariance_max_diff,
+            "hold_count": self.hold_count,
+            "hold_decisions": [
+                item.to_dict() if hasattr(item, "to_dict") else dict(item)
+                for item in self.hold_decisions
+            ],
+            "replay_summary": self.replay_summary,
+            "replay": self.replay_summary,
+            "calibration_summary": self.calibration_summary,
             "query_metrics": [m.to_dict() for m in self.query_metrics],
         }

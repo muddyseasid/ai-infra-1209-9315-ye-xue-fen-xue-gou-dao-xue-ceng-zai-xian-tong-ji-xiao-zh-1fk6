@@ -13,6 +13,13 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
 PYTHONPATH=src python3 -m backcountry_chute_rank.cli demo
 PYTHONPATH=src python3 -m backcountry_chute_rank.cli degraded
 PYTHONPATH=src python3 -m backcountry_chute_rank.cli eval
+# 高峰回放压测：每秒雪况处理量 / P95 耗时 / 内存峰值对照上一版门限
+PYTHONPATH=src python3 -m backcountry_chute_rank.cli bench --frames 4000 --scenario mixed
+# 故障场景回放：冻住探头 + 爆破尖峰 + 弱层缓慢失稳；报告含系统暂缓推荐理由
+PYTHONPATH=src python3 -m backcountry_chute_rank.cli fault-replay \
+  --scenario sample_data/snow_replay_scenario.json
+# 对抗模糊测试（1e308 / inf / NaN / 冻结 / 尖峰随机注入，要求零崩溃）
+PYTHONPATH=src python3 -m backcountry_chute_rank.cli fuzz --iterations 200
 ```
 
 ### 启动 HTTP 服务
@@ -45,6 +52,7 @@ docker compose down --remove-orphans
 - `src/backcountry_chute_rank/avalanche_win_rerank/`: UTC 半开区间 `[start, end)` 湿雪雪崩窗剔除与新雪时效重排
 - `src/backcountry_chute_rank/chute_policy_vault/`: SQLite WAL `BEGIN IMMEDIATE` 乐观锁策略仓库与 `config_hash` 失效广播
 - `src/backcountry_chute_rank/couloir_rank_journal/`: SHA-256 哈希链审计日志与原子 JSON 导出
-- `src/backcountry_chute_rank/chute_ranking_eval/`: 离线 NDCG@k、ILD、安全窗精确率与 ECE 校准评测
+- `src/backcountry_chute_rank/chute_ranking_eval/`: 离线 NDCG@k、ILD、安全窗精确率与 ECE 校准评测，含每查询暂缓推荐理由与回放汇总
+- `src/backcountry_chute_rank/snowpack_replay/`: 高峰流式雪况回放、冻住通道掩码、稳健尖峰缩尾、弱层缓慢漂移检测、自动暂缓推荐与 P95/内存/吞吐门限基准（CLI：`bench` / `fault-replay` / `fuzz`）
 - `docs/DESIGN.md`: 系统工程设计文档
 - `docs/SPEC.md`: 数据契约、数学公式与接口规格说明

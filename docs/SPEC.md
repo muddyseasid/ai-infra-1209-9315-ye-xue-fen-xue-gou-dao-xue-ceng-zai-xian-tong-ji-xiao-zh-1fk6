@@ -74,6 +74,64 @@ $$
 - 危险雪崩窗判定为左闭右开区间：`start_utc <= dispatch_utc < end_utc`，且需同时匹配 `aspect_quadrant` 与 `[min_elevation_m, max_elevation_m]`。命中者被剔除并记入 `excluded_by_window`。
 - 新雪时效得分：$s_{\text{fresh}} = \exp\left(-\Delta t_{\text{hours}} \cdot \frac{\ln 2}{t_{1/2}}\right)$，终排得分 $S_{\text{final}} = S_{\text{div}} + \lambda_{\text{fresh}} \cdot s_{\text{fresh}}$。
 
+### 2.6 流式雪况回放、通道健康与暂缓推荐判定
+
+离线评测支持把高峰遥测回放为按帧（frame）到达的雪况条件序列。每一帧形如
+`{"seq": int, "ts": ISO8601, "readings": {chute_id: {feature: float, ...}}}`，
+也兼容 `telemetry/series/channels/snow_conditions` 等键与按通道列序列表
+（`{chute: {feature: [v0, v1, ...]}}`）及帧级扁平特征图（盆地探头，作用于全部沟道）。
+
+- **冻住探头（FROZEN）**：同一 `(chute, feature)` 通道连续 `frozen_run_length`（默认 5）个读数
+  严格相等（或极差 ≤ `1e-9·max(1, median)`）即判定 `FROZEN_PROBE_CHANNEL_STUCK_CONSTANT`，
+  该通道从打分掩码中剔除（`active_features`），剩余雪层权重按绝对值质量比例
+  $s = \sum_{f\in A}|w_f| / \sum_{f\in F_{\text{snow}}}|w_f|$ 重归一化；
+  其他通道的正常变化仍按原权重驱动 `raw_logit`。`pitch_deg` 为静态地形字段，不参与冻住判定。
+- **爆破尖峰（SPIKE）**：以滚动窗口中位数与 MAD 构造稳健尺度
+  $\sigma_R = \max(1.4826\,\mathrm{MAD},\, 0.05\max(1,|\mathrm{med}|))$，
+  当 $|x-\mathrm{med}| > k\,\sigma_R$（$k=6$）且该跳变不是已有单调序列的延续
+  （前 2 个历史差分同号且当前步同向）时判为 `BLAST_SPIKE_ROBUST_WINSORIZED`，
+  读数被缩尾到稳健带内后再校准打分——尖峰不再导致整条沟道被 OOD 误封。
+- **弱层缓慢失稳（DRIFT）**：在清洗后的滚动序列上做 OLS 趋势，
+  趋势强度 $\tau = |\hat\beta\,\Delta t| / \max(1.4826\,\mathrm{MAD},10^{-9})$，
+  对弱层敏感通道 `hoar_layer_cm` / `slab_density_kg_m3` / `wind_loading_index`，
+  若失稳方向（霜/密度/风载增大）斜率为正、$\tau \ge 2.0$ 且同号差分占比 ≥ 0.70
+  则 `WEAK_LAYER_SLOW_DESTABILIZATION_WATCH`；$\tau \ge 2.4$ 且单调占比 ≥ 0.85
+  升级为 `..._HIGH`。逐帧尖峰过滤不会抹平这种每步都很小的持续斜坡。
+- **系统暂缓推荐（Hold）**：`RecommendationHoldPolicy` 按优先级产出
+  `RECOMMEND` / `RECOMMEND_WITH_CAUTION` / `HOLD` 三态与 `reason_codes` + 中文 `reasons`：
+  1. 无任何沟道出分 → `HOLD_NO_SCORABLE_CHUTES`；
+  2. 全部候选 OOD → `HOLD_ALL_CANDIDATES_OOD`；
+  3. 存在 HIGH 弱层漂移 → `HOLD_WEAK_LAYER_SLOW_DESTABILIZATION`；
+  4. 冻住/损坏通道占比 ≥ `failure_ratio_hold`（默认 0.5）→ `HOLD_TELEMETRY_CHANNEL_FAILURE_RATE`；
+  5. 全部观测通道冻住 → `HOLD_ALL_PROBE_CHANNELS_FROZEN`；
+  仅含冻住/尖峰/WATCH/非有限读数时降级为 `RECOMMEND_WITH_CAUTION` 并附对应 CAUTION 码。
+- **数值隔离**：打分前对每个 z-score 做 `±1000` 有限裁剪（`sanitize_zscore`），
+  非有限值按符号折叠到裁剪界；`score_batch` 对单条沟道异常做 try/except 隔离为
+  `ERR_SCORING_ISOLATED:*` 的 OOD 分。单条极端读数（含 `1e308`/`inf`/`nan`）
+  既不会让本沟道产生 NaN，也不会阻断同批其他沟道出分。
+- **高峰回放性能门限**：回放逐帧计时（`array('d')` 存毫秒延迟），输出
+  `p50/p95/p99/max_ms`、`throughput_conditions_per_second`
+  （condition = 一个沟道一帧的六特征雪况）、`peak_rss_mb`（`ru_maxrss`），
+  并以上一版上限为门限：`p95_latency_limit_ms=50`、`peak_memory_limit_mb=256`、
+  `min_throughput_conditions_per_sec=5000`，越界写入 `gate_violations` 且
+  `gates_passed=false`。回放路径使用关闭缓存的 ranker/reranker，滚动状态有界，
+  内存不随帧数线性增长。
+
+### 2.7 离线评测报告的校准与暂缓字段
+
+`CLI eval` / `POST /api/eval` 的报告在既有指标外增加：
+
+- `calibration_summary`：是否自动拟合温度、网格（默认取 `configs/chute_seed.json` 的
+  `temperature_calibration_grid`）及每查询选用温度与拟合前后 ECE；
+  查询可携带 `snow_reference_samples`（或嵌套 `calibration.snow_reference_samples`）
+  用查询专属 Welford 状态重标定，或携带 `frames/telemetry/...` 走 §2.6 回放。
+- `hold_decisions`：每个查询一条 `HoldDecision`（`scope="query"`），含
+  `held/status/reason_codes/reasons/evidence`；`query_metrics[*]` 同步携带
+  `hold_status/hold_held/hold_reason_codes/hold_reasons/snow_calibration`。
+- `hold_count`：`held=true` 的查询数。
+- `replay_summary`（亦可经 `bench` 段或 `bench` CLI 产出）：§2.6 的完整回放指标、
+  `hold_events` 审计时间线、`channel_totals` 与 `drift_alert_summary`。
+
 ## 3. 错误码规范
 
 | 错误码 | 触发条件 | HTTP 状态码 |
@@ -95,4 +153,5 @@ $$
 - `POST /api/rank`: 执行完整精排、打散、雪崩窗重排并追加哈希链账本。
 - `POST /api/eval`: 运行离线 `NDCG@k`、`ILD@k`、安全窗精确率与 ECE 评估。
 - `GET /api/journal`: 返回链式审计记录及完整 SHA-256 校验结论。
-- CLI 子命令：`demo`、`degraded`、`rank --input <file>`、`eval`、`policy show|publish|rollback`。
+- CLI 子命令：`demo`、`degraded`、`rank --input <file>`（`run --input <file>` 别名）、`eval [--bench ...] [--candidates ...] [--fit-temperature]`、`bench [--frames N] [--chutes M] [--scenario ...] [--p95-limit-ms ...] [--memory-limit-mb ...] [--min-throughput-cps ...]`、`fault-replay --scenario <file>`（`replay` 别名）、`fuzz [--iterations N] [--seed S]`、`policy show|publish|rollback`。
+- 标准故障场景夹具：`sample_data/snow_replay_scenario.json`（冻住探头 + 爆破尖峰 + 弱层缓慢漂移，生成器 `scripts/generate_replay_scenario.py`）。
